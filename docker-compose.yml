@@ -1,0 +1,12 @@
+services:
+  relay:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    volumes:
+      - media_files:/app/media
+    restart: unless-stopped
+
+volumes:
+  media_files:
